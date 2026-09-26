@@ -1,0 +1,124 @@
+# ============================================================
+# TRACTOCAMION AUTONOMO - .gitignore
+# ============================================================
+
+# ----------------------------
+# Windows
+# ----------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----------------------------
+# Visual Studio Code
+# ----------------------------
+.vscode/
+*.code-workspace
+
+# ----------------------------
+# Python / Jetson
+# ----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ----------------------------
+# ROS 2
+# ----------------------------
+build/
+install/
+log/
+
+# ----------------------------
+# Arduino / PlatformIO
+# ----------------------------
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Arduino temporary/build files
+*.hex
+*.elf
+*.eep
+
+# ----------------------------
+# C / C++
+# ----------------------------
+*.o
+*.obj
+*.exe
+*.out
+
+# ----------------------------
+# Jupyter
+# ----------------------------
+.ipynb_checkpoints/
+
+# ----------------------------
+# AI / Machine Learning
+# ----------------------------
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+
+# ----------------------------
+# Datasets / raw experimental data
+# Large experimental files should live in Drive,
+# not directly in the Git repository.
+# ----------------------------
+datasets/raw/
+data/raw/
+
+# ----------------------------
+# Logs
+# ----------------------------
+*.log
+
+# ----------------------------
+# Temporary files
+# ----------------------------
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ----------------------------
+# CAD temporary / backup files
+# ----------------------------
+*.autosave
+*.backup
+*.bak
+
+# ----------------------------
+# Secrets / environment variables
+# NEVER commit credentials or tokens
+# ----------------------------
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# ----------------------------
+# OS / application metadata
+# ----------------------------
+.DS_Store
