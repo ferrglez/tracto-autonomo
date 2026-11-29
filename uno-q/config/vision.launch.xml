@@ -1,0 +1,6 @@
+<launch>
+  <node pkg="cascadia_control" exec="line_detector" output="screen">
+    <param name="image_topic" value="/camera/image_raw/compressed"/>
+  </node>
+  <node pkg="cascadia_control" exec="line_viewer" output="screen"/>
+</launch>
