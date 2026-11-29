@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+echo "CASCAD-IA - VISION"
+nmcli connection up TRACTO_VM
+if ! ping -c 3 -W 2 10.42.0.1; then
+  echo "ERROR: UNO Q no disponible."
+  nmcli connection up "Wired connection 1" || true
+  exit 1
+fi
+source /opt/ros/humble/setup.bash
+source "$HOME/cascadia_ws/install/setup.bash"
+export ROS_DOMAIN_ID=0
+export ROS_LOCALHOST_ONLY=0
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+unset FASTDDS_DEFAULT_PROFILES_FILE
+export FASTRTPS_DEFAULT_PROFILES_FILE="$HOME/ros2_config/fastdds_hotspot.xml"
+ros2 daemon stop
+ros2 daemon start
+exec ros2 launch cascadia_control vision.launch.xml
